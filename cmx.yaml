@@ -1,0 +1,8 @@
+# Manifest für CMX One. Massgebend sind die Domains in CMX; dieses Manifest dokumentiert die Website.
+type: static        # Astro-Websites sind immer statisch
+domains:
+  - blumio.ch
+  - www.blumio.ch
+database: false
+env:
+  - SITE_URL

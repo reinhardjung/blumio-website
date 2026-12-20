@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter-tight";
+
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-body: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-moss: #1f3a2e;
+  --color-moss-deep: #142a20;
+  --color-cream: #f7f1e6;
+  --color-sand: #ece2cf;
+  --color-blush: #f2b8a8;
+  --color-rose: #d9604c;
+  --color-saffron: #f0b341;
+  --color-sage: #a8bfa0;
+}
+
+html { background: var(--color-cream); color: var(--color-moss-deep); font-family: var(--font-body); scroll-behavior: smooth; }
+::selection { background: var(--color-saffron); color: var(--color-moss-deep); }
+.font-display { font-family: var(--font-display); font-optical-sizing: auto; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.sway { transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite; }
+.sway-slow { transform-origin: 50% 100%; animation: sway 9s ease-in-out infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .sway, .sway-slow { animation: none; }
+}
