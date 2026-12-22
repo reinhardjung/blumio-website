@@ -27,7 +27,7 @@
       "title": "Blumen-Abo",
       "text": "Alle zwei Wochen frische Blumen, zuhause oder im Büro. Pausieren jederzeit.",
       "price": "ab CHF 39",
-      "image": "rosen"
+      "image": "krug"
     },
     {
       "title": "Hochzeit & Feste",
@@ -92,11 +92,11 @@
   "moodTitle": "Jeden Dienstag frisch aus den Gärtnereien.",
   "galleryTitle": "Aus dem Atelier",
   "gallery": [
-    "pfingstrosen",
     "tulpen",
-    "eustoma",
-    "trockenblumen",
-    "arrangement",
-    "eimer"
+    "ranunkeln",
+    "gelbe-tulpen",
+    "pastell",
+    "ranunkeln-rosa",
+    "bunt"
   ]
 }

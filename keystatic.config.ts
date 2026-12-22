@@ -1,7 +1,7 @@
 import { config, fields, singleton } from '@keystatic/core';
 
 // Fotos liegen in src/assets/fotos/ (Quelle und Lizenz: src/assets/fotos/QUELLEN.md); hier nur die Auswahl
-const FOTOS = ['hero', 'saisonstrauss', 'abo', 'hochzeit', 'firmen', 'atelier', 'markt', 'pfingstrosen', 'tulpen', 'eustoma', 'trockenblumen', 'rosen', 'eimer', 'pfingstrosen-vase', 'arrangement'];
+const FOTOS = ['hero', 'saisonstrauss', 'abo', 'krug', 'hochzeit', 'firmen', 'atelier', 'markt', 'atelier-vase', 'tulpen', 'gelbe-tulpen', 'ranunkeln', 'pastell', 'ranunkeln-rosa', 'bunt'];
 const foto = (label: string) => fields.select({ label, options: FOTOS.map((f) => ({ label: f, value: f })), defaultValue: FOTOS[1]! });
 
 // Lokal: Keystatic schreibt in src/content/, danach committen und pushen → CI baut, CMX liefert aus.

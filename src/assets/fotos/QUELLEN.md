@@ -4,22 +4,22 @@ Alle Fotos stammen von [Unsplash](https://unsplash.com) und stehen unter der
 [Unsplash-Lizenz](https://unsplash.com/de/lizenz): kostenlose Nutzung, auch kommerziell, ohne Namensnennung.
 Keine Unsplash+-Bilder. Heruntergeladen am 22.12.2026, lokal eingebunden (keine Bilder von fremden Servern),
 Astro erzeugt daraus AVIF/WebP in mehreren Grössen. Namensnennung ist nicht nötig, wird hier aber festgehalten.
-Keine erkennbaren Personen (nur Hände).
+Keine erkennbaren Personen. Stil: Tageslicht, helle Hintergründe, kräftige Frühlings- und Sommerfarben (keine Blumen vor Schwarz, nichts Verwelktes).
 
 | Datei | Motiv | Fotograf/in | Quelle |
 |---|---|---|---|
-| hero.jpg | Leuchtender Strauss gemischter Blumen | Annie Spratt (@anniespratt) | https://unsplash.com/photos/WBpr_yH0Frg |
-| saisonstrauss.jpg | Kleiner Strauss in einer Vase | Alina Bondar (@alinabondar_ph) | https://unsplash.com/photos/CA1drlqmlEU |
-| abo.jpg | Rosa Tulpen im weissen Krug | yaoy xu (@yaoy_xu) | https://unsplash.com/photos/qMh-vsXL5XE |
-| hochzeit.jpg | Wildblumen auf einer Hochzeitstafel | Céline Druguet (@celala) | https://unsplash.com/photos/mE795PNyWr4 |
-| firmen.jpg | Arrangement in schwarzem Krug | @micheile | https://unsplash.com/photos/PTLBXS2zM0o |
-| atelier.jpg | Hände halten ein Arrangement mit Rosen | Alina Bondar (@alinabondar_ph) | https://unsplash.com/photos/C6xPBLXdurs |
-| markt.jpg | Blumen in verzinkten Eimern | @alisaanton | https://unsplash.com/photos/D4Blldtly00 |
-| pfingstrosen.jpg | Rosa Pfingstrosen | @cristiane | https://unsplash.com/photos/y-5pd18ETbg |
-| pfingstrosen-vase.jpg | Pfingstrosen in Glasvase | @patresinger | https://unsplash.com/photos/ti4M507Rac0 |
-| tulpen.jpg | Orange-rote Tulpen | @natashareddy | https://unsplash.com/photos/70xcmikIHv8 |
-| eustoma.jpg | Weisse und rosa Blumen | Daria Glakteeva (@olenichek) | https://unsplash.com/photos/1PHf9zV3Ibs |
-| trockenblumen.jpg | Strauss aus Trockenblumen | Szobota Zsuzsi (@zsszobota) | https://unsplash.com/photos/hXMSbfRG-eA |
-| rosen.jpg | Rosa Rosen in Keramikvase | @alexseinet | https://unsplash.com/photos/8dmtbpJJJ7k |
-| eimer.jpg | Blumen in Metalleimern | Annie Spratt (@anniespratt) | https://unsplash.com/photos/uiWIMe_dMHU |
-| arrangement.jpg | Arrangement mit rosa und weissen Blumen | @frostyilze | https://unsplash.com/photos/ybfeC4EDkNo |
+| hero.jpg | Bunte Tulpen in Glasvase vor heller Wand | Natalie Kinnear (@nataliekinnear) | https://unsplash.com/photos/Q7Tp4yUhXYg |
+| saisonstrauss.jpg | Zinnien und Hortensien in Glasvase im Garten | @marianbrandt2000 | https://unsplash.com/photos/3ZkrDmHz3H8 |
+| abo.jpg | Narzissen und Tulpen in Glasvase am Fenster | @larisabirta | https://unsplash.com/photos/O2vLFt6JTsk |
+| krug.jpg | Narzissen und Nelken im Krug | Natalie Kinnear (@nataliekinnear) | https://unsplash.com/photos/bIQYAaC1h0M |
+| hochzeit.jpg | Strauss in Gelb und Pink im Fensterlicht | @isaacquesada | https://unsplash.com/photos/e-OLt1iPY3Y |
+| firmen.jpg | Grosser Strauss mit Sonnenblumen, Rosen, Hortensien | RP Concierge (@rpconcierge) | https://unsplash.com/photos/H4HlMihSxs4 |
+| atelier.jpg | Blumenladen mit Sträussen vor dem Eingang | @iamromankraft | https://unsplash.com/photos/_oH66az_yug |
+| markt.jpg | Bunte Tulpen auf dem Markt | @mrrrk_smith | https://unsplash.com/photos/eHlVZcSrjfg |
+| atelier-vase.jpg | Orange Rosen und Tulpen auf weissem Tisch | @christieckim | https://unsplash.com/photos/0IsBu45B3T8 |
+| tulpen.jpg | Bunte Frühlingstulpen | @tcdinger | https://unsplash.com/photos/43m51FRyG88 |
+| gelbe-tulpen.jpg | Gelbe Tulpen in bemalter Vase | Anca Gabriela Zosin (@agzed) | https://unsplash.com/photos/HNN8RgbVgi8 |
+| ranunkeln.jpg | Ranunkeln in Rosa, Pfirsich, Gelb | Zoe Richardson (@farmsteadphoto) | https://unsplash.com/photos/pcNSxfP5NxI |
+| pastell.jpg | Strauss in Rosa und Lila vor Weiss | Natalie Kinnear (@nataliekinnear) | https://unsplash.com/photos/wxXLoKVkgWY |
+| ranunkeln-rosa.jpg | Rosa Ranunkeln vor rosa Hintergrund | micheile henderson (@micheile) | https://unsplash.com/photos/ay2Kv3PEuFQ |
+| bunt.jpg | Strauss in kräftigen Farben | Lorena Preda (@lorena_preda) | https://unsplash.com/photos/a-LAn7A8DX0 |
