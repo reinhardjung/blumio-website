@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Flower from '../components/Flower.astro';
+import Foto from '../components/Foto.astro';
 import Logo from '../components/Logo.astro';
 import start from '../content/start.json';
 
@@ -10,199 +10,217 @@ const nav = [
   ['Atelier', '#atelier'],
   ['Kontakt', '#kontakt'],
 ];
-const tones = ['bg-[var(--color-blush)]', 'bg-[var(--color-saffron)]', 'bg-[var(--color-sage)]', 'bg-[var(--color-sand)]'];
 const steps = [
-  ['Aussuchen', 'Strauss, Abo oder Anlass wählen – oder einfach anrufen und erzählen, wofür die Blumen sind.'],
+  ['Aussuchen', 'Strauss, Abo oder Anlass wählen – oder anrufen und erzählen, wofür die Blumen sind.'],
   ['Binden', 'Wir binden am Liefertag im Atelier, nur mit dem, was gerade frisch ist.'],
   ['Liefern', 'Mit dem Lastenvelo in der Stadt Zürich, am selben Tag bei Bestellung bis 11 Uhr.'],
 ];
+const alt: Record<string, string> = {
+  hero: 'Üppiger Strauss mit Ranunkeln, Anemonen und Rosen vor dunklem Hintergrund',
+  saisonstrauss: 'Kleiner, locker gebundener Strauss in warmen Tönen',
+  abo: 'Rosa Tulpen in einem weissen Krug auf einem Holztisch',
+  hochzeit: 'Hochzeitstafel mit Wildblumen in kleinen Vasen',
+  firmen: 'Grosses Arrangement in einer schwarzen Vase in einem Raum',
+  atelier: 'Hände halten ein zartes Arrangement mit hellrosa Rosen',
+  markt: 'Frische Blumen in verzinkten Eimern',
+  pfingstrosen: 'Rosa Pfingstrosen vor schwarzem Hintergrund',
+  tulpen: 'Orange Tulpen im warmen Licht',
+  eustoma: 'Weisse und rosa Eustoma mit Eukalyptus',
+  trockenblumen: 'Kleiner Strauss aus Trockenblumen und Gräsern',
+  rosen: 'Rosa Rosen in einer grauen Keramikvase',
+  eimer: 'Blumen in Metalleimern vor dem Atelier',
+  'pfingstrosen-vase': 'Rosa Pfingstrosen in einer Glasvase',
+  arrangement: 'Arrangement mit rosa und weissen Blumen auf einem Holztisch',
+};
 const tel = start.phone.replace(/[^+0-9]/g, '');
+const muted = 'text-[var(--color-muted)]';
 ---
 <Base title={`Blumio – ${start.title}`} description={start.lead}>
-  <!-- Kopfzeile -->
-  <header class="sticky top-0 z-30 border-b border-[color-mix(in_oklab,var(--color-moss)_12%,transparent)] bg-[color-mix(in_oklab,var(--color-cream)_85%,transparent)] backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#top" aria-label="Blumio – zum Anfang"><Logo /></a>
-      <nav class="hidden gap-8 text-sm font-medium md:flex" aria-label="Hauptnavigation">
-        {nav.map(([label, href]) => <a href={href} class="transition hover:text-[var(--color-rose)]">{label}</a>)}
-      </nav>
-      <a href="#kontakt" class="rounded-full bg-[var(--color-moss)] px-5 py-2.5 text-sm font-medium text-[var(--color-cream)] transition hover:bg-[var(--color-rose)]">Bestellen</a>
+  <!-- Kopfbild -->
+  <section id="top" class="relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-[var(--color-moss-deep)] text-[var(--color-cream)]">
+    <div class="absolute inset-0 -z-10 slowzoom">
+      <Foto name="hero" alt={alt.hero} sizes="100vw" widths={[640, 960, 1280, 1800, 2400]} eager class="size-full" />
     </div>
-  </header>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(16,20,17,.55),rgba(16,20,17,.15)_35%,rgba(16,20,17,.75))]"></div>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-14 pb-20 md:grid-cols-12 md:pt-20">
-      <div class="md:col-span-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-rose)]">{start.kicker}</p>
-        <h1 class="font-display mt-5 text-6xl leading-[0.95] font-medium tracking-tight md:text-7xl lg:text-8xl">
-          {start.title}
-        </h1>
-        <p class="mt-7 max-w-md text-lg leading-relaxed text-[color-mix(in_oklab,var(--color-moss-deep)_75%,transparent)]">{start.lead}</p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href={start.ctaHref} class="rounded-full bg-[var(--color-moss)] px-7 py-3.5 font-medium text-[var(--color-cream)] transition hover:bg-[var(--color-rose)]">{start.cta}</a>
-          <a href={start.cta2Href} class="rounded-full border border-[var(--color-moss)] px-7 py-3.5 font-medium transition hover:bg-[var(--color-moss)] hover:text-[var(--color-cream)]">{start.cta2}</a>
+    <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 md:px-10">
+      <a href="#top" aria-label="Blumio – zum Anfang"><Logo /></a>
+      <nav class="hidden gap-10 text-sm md:flex" aria-label="Hauptnavigation">
+        {nav.map(([label, href]) => <a href={href} class="opacity-85 transition hover:opacity-100">{label}</a>)}
+      </nav>
+      <a href="#kontakt" class="rounded-full border border-white/50 px-5 py-2 text-sm backdrop-blur-sm transition hover:bg-[var(--color-cream)] hover:text-[var(--color-ink)]">Bestellen</a>
+    </header>
+
+    <div class="mx-auto mt-auto w-full max-w-7xl px-6 pb-16 md:px-10 md:pb-24">
+      <p class="eyebrow rise opacity-85">{start.kicker}</p>
+      <h1 class="font-display rise rise-2 mt-5 max-w-4xl text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.92] font-light tracking-[-0.02em]">
+        {start.title}
+      </h1>
+      <div class="rise rise-3 mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <p class="max-w-lg text-lg leading-relaxed opacity-90">{start.lead}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href={start.ctaHref} class="rounded-full bg-[var(--color-cream)] px-7 py-3.5 text-sm font-medium text-[var(--color-ink)] transition hover:bg-white">{start.cta}</a>
+          <a href={start.cta2Href} class="rounded-full border border-white/60 px-7 py-3.5 text-sm font-medium transition hover:bg-white/10">{start.cta2}</a>
         </div>
       </div>
-      <div class="md:col-span-6">
-        <div class="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] bg-[var(--color-moss)] shadow-[0_40px_80px_-30px_rgba(20,42,32,0.55)]">
-          <svg viewBox="0 0 400 500" class="absolute inset-0 size-full" role="img" aria-label="Illustration eines Blumenstrausses">
-            <circle cx="320" cy="90" r="46" fill="#f0b341" opacity="0.9" />
-            <g class="sway">
-              <path d="M200 500 C 196 400, 150 330, 120 250" stroke="#a8bfa0" stroke-width="5" fill="none" />
-              <path d="M200 500 C 204 390, 250 300, 280 210" stroke="#a8bfa0" stroke-width="5" fill="none" />
-              <path d="M200 500 C 200 380, 205 280, 205 170" stroke="#a8bfa0" stroke-width="6" fill="none" />
-              <ellipse cx="160" cy="330" rx="34" ry="12" fill="#a8bfa0" transform="rotate(-35 160 330)" />
-              <ellipse cx="238" cy="315" rx="34" ry="12" fill="#a8bfa0" transform="rotate(30 238 315)" />
-              <Flower x={205} y={160} r={78} petals={7} color="#f2b8a8" center="#d9604c" rotate={10} />
-              <Flower x={118} y={250} r={56} petals={5} color="#f7f1e6" center="#f0b341" round />
-              <Flower x={282} y={205} r={60} petals={8} color="#d9604c" center="#142a20" rotate={20} />
-            </g>
-            <g class="sway-slow">
-              <path d="M200 500 C 190 430, 110 400, 70 360" stroke="#a8bfa0" stroke-width="4" fill="none" />
-              <path d="M200 500 C 215 430, 300 410, 335 345" stroke="#a8bfa0" stroke-width="4" fill="none" />
-              <Flower x={70} y={355} r={34} petals={6} color="#f0b341" center="#142a20" />
-              <Flower x={335} y={340} r={38} petals={5} color="#f2b8a8" center="#f7f1e6" round rotate={36} />
-              <circle cx="150" cy="150" r="9" fill="#f7f1e6" /><circle cx="168" cy="132" r="7" fill="#f7f1e6" /><circle cx="140" cy="128" r="6" fill="#f7f1e6" />
-            </g>
-            <rect x="0" y="440" width="400" height="60" fill="#142a20" opacity="0.35" />
-          </svg>
-          <div class="absolute bottom-5 left-5 rounded-full bg-[var(--color-cream)] px-4 py-2 text-xs font-semibold tracking-wide">Heute bestellt, heute geliefert</div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Gerade in Saison -->
-    <section aria-label="Gerade in Saison" class="overflow-hidden border-y border-[color-mix(in_oklab,var(--color-moss)_15%,transparent)] bg-[var(--color-moss)] py-5 text-[var(--color-cream)]">
-      <div class="marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl italic">
-        {[0, 1].map((k) => (
-          <div class="flex gap-10" aria-hidden={k === 1 ? 'true' : undefined}>
-            <span class="not-italic text-[var(--color-saffron)]">Gerade in Saison</span>
-            {start.season.map((s) => <span class="flex items-center gap-10">{s}<span class="text-[var(--color-blush)]">✿</span></span>)}
-          </div>
-        ))}
-      </div>
+  <main>
+    <!-- Leitsatz -->
+    <section class="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
+      <p class="eyebrow text-[var(--color-clay)]">Gerade in Saison</p>
+      <p class={`mt-5 text-sm tracking-wide ${muted}`}>{start.season.join('  ·  ')}</p>
+      <p class="font-display mx-auto mt-12 max-w-3xl text-3xl leading-snug font-light md:text-[2.6rem]">{start.intro}</p>
     </section>
 
     <!-- Sortiment -->
-    <section id="sortiment" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <h2 class="font-display max-w-xl text-4xl font-medium leading-tight md:text-5xl">Für jeden Tisch der richtige Strauss.</h2>
-        <p class="max-w-sm text-[color-mix(in_oklab,var(--color-moss-deep)_70%,transparent)]">Alles von Hand gebunden, nichts vom Fliessband. Preise inklusive Lieferung in der Stadt Zürich.</p>
+    <section id="sortiment" class="mx-auto max-w-7xl scroll-mt-10 px-6 pb-28 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-6 border-b border-[color-mix(in_oklab,var(--color-ink)_15%,transparent)] pb-8">
+        <h2 class="font-display text-4xl font-light md:text-6xl">Sortiment</h2>
+        <p class={`max-w-sm text-sm leading-relaxed ${muted}`}>Alles von Hand gebunden. Preise inklusive Lieferung in der Stadt Zürich.</p>
       </div>
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         {start.offers.map((o, i) => (
-          <article class="group flex flex-col rounded-[2rem] bg-white/60 p-6 ring-1 ring-[color-mix(in_oklab,var(--color-moss)_10%,transparent)] transition hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_-30px_rgba(20,42,32,0.5)]">
-            <div class={`mb-6 grid size-14 place-items-center rounded-full ${tones[i % tones.length]}`}>
-              <svg viewBox="-20 -20 40 40" class="size-8" aria-hidden="true">
-                {Array.from({ length: 5 + i }, (_, k) => <ellipse rx="4.5" ry="9" fill="#1f3a2e" transform={`rotate(${(360 / (5 + i)) * k}) translate(0 -8)`} opacity="0.85" />)}
-                <circle r="4" fill="#f7f1e6" />
-              </svg>
+          <article class={`group ${i % 2 ? 'lg:mt-16' : ''}`}>
+            <div class="aspect-[3/4] overflow-hidden rounded-sm bg-[var(--color-sand)]">
+              <Foto name={o.image} alt={alt[o.image] ?? o.title} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" widths={[400, 640, 900]} class="size-full transition duration-700 group-hover:scale-[1.04]" />
             </div>
-            <h3 class="font-display text-2xl font-medium">{o.title}</h3>
-            <p class="mt-3 flex-1 text-sm leading-relaxed text-[color-mix(in_oklab,var(--color-moss-deep)_70%,transparent)]">{o.text}</p>
-            <p class="mt-6 text-sm font-semibold text-[var(--color-rose)]">{o.price}</p>
+            <div class="mt-5 flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-2xl font-normal">{o.title}</h3>
+              <span class="shrink-0 text-xs font-medium tracking-wide text-[var(--color-clay)]">{o.price}</span>
+            </div>
+            <p class={`mt-2 text-sm leading-relaxed ${muted}`}>{o.text}</p>
           </article>
         ))}
       </div>
     </section>
 
+    <!-- Stimmungsbild -->
+    <section class="relative isolate flex h-[70svh] min-h-[420px] items-end overflow-hidden text-[var(--color-cream)]">
+      <div class="absolute inset-0 -z-10"><Foto name="markt" alt={alt.markt} sizes="100vw" widths={[640, 1024, 1600]} class="size-full" /></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+      <div class="mx-auto w-full max-w-7xl px-6 pb-14 md:px-10">
+        <p class="font-display max-w-2xl text-4xl leading-tight font-light md:text-6xl">{start.moodTitle}</p>
+      </div>
+    </section>
+
     <!-- Blumen-Abo -->
-    <section id="abo" class="scroll-mt-24 bg-[var(--color-moss-deep)] py-24 text-[var(--color-cream)]">
-      <div class="mx-auto max-w-6xl px-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-saffron)]">Blumen-Abo</p>
-        <h2 class="font-display mt-4 max-w-2xl text-4xl font-medium leading-tight md:text-5xl">Alle zwei Wochen ein bisschen Frühling.</h2>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
-          {start.plans.map((p) => (
-            <div class={`relative rounded-[2rem] p-8 ${p.featured ? 'bg-[var(--color-blush)] text-[var(--color-moss-deep)]' : 'bg-white/5 ring-1 ring-white/15'}`}>
-              {p.featured && <span class="absolute -top-3 right-8 rounded-full bg-[var(--color-saffron)] px-3 py-1 text-xs font-semibold text-[var(--color-moss-deep)]">Beliebt</span>}
-              <h3 class="font-display text-3xl font-medium">{p.name}</h3>
-              <p class="mt-2 text-sm opacity-75">{p.text}</p>
-              <p class="mt-8 flex items-baseline gap-2"><span class="text-sm">CHF</span><span class="font-display text-6xl font-medium">{p.price}</span></p>
-              <a href="#kontakt" class={`mt-8 block rounded-full px-5 py-3 text-center text-sm font-medium transition ${p.featured ? 'bg-[var(--color-moss-deep)] text-[var(--color-cream)] hover:bg-[var(--color-rose)]' : 'bg-[var(--color-cream)] text-[var(--color-moss-deep)] hover:bg-[var(--color-saffron)]'}`}>Abo {p.name} anfragen</a>
+    <section id="abo" class="scroll-mt-10 bg-[var(--color-cream)]">
+      <div class="mx-auto grid max-w-7xl gap-14 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+        <div class="md:col-span-5">
+          <div class="aspect-[4/5] overflow-hidden rounded-sm">
+            <Foto name="abo" alt={alt.abo} sizes="(min-width: 768px) 40vw, 100vw" widths={[480, 800, 1200]} class="size-full" />
+          </div>
+        </div>
+        <div class="md:col-span-6 md:col-start-7 md:self-center">
+          <p class="eyebrow text-[var(--color-clay)]">Blumen-Abo</p>
+          <h2 class="font-display mt-5 text-4xl leading-tight font-light md:text-6xl">Alle zwei Wochen ein bisschen Frühling.</h2>
+          <ul class="mt-12 divide-y divide-[color-mix(in_oklab,var(--color-ink)_12%,transparent)] border-y border-[color-mix(in_oklab,var(--color-ink)_12%,transparent)]">
+            {start.plans.map((p) => (
+              <li class="flex items-center justify-between gap-6 py-6">
+                <div>
+                  <h3 class="font-display flex items-center gap-3 text-2xl">
+                    {p.name}
+                    {p.featured && <span class="rounded-full bg-[var(--color-moss)] px-2.5 py-0.5 font-[family-name:var(--font-body)] text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-[var(--color-cream)]">Beliebt</span>}
+                  </h3>
+                  <p class={`mt-1 text-sm ${muted}`}>{p.text}</p>
+                </div>
+                <p class="font-display shrink-0 text-3xl font-light"><span class={`mr-1 font-[family-name:var(--font-body)] text-xs ${muted}`}>CHF</span>{p.price}</p>
+              </li>
+            ))}
+          </ul>
+          <p class={`mt-6 text-sm ${muted}`}>{start.planNote}</p>
+          <a href="#kontakt" class="mt-10 inline-block rounded-full bg-[var(--color-moss)] px-7 py-3.5 text-sm font-medium text-[var(--color-cream)] transition hover:bg-[var(--color-ink)]">Abo anfragen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier -->
+    <section id="atelier" class="mx-auto grid max-w-7xl scroll-mt-10 items-center gap-14 px-6 py-24 md:grid-cols-12 md:px-10 md:py-32">
+      <div class="md:col-span-6">
+        <p class="eyebrow text-[var(--color-clay)]">Das Atelier</p>
+        <h2 class="font-display mt-5 text-4xl leading-tight font-light md:text-6xl">{start.aboutTitle}</h2>
+        <p class={`mt-8 max-w-xl text-lg leading-relaxed ${muted}`}>{start.about}</p>
+        <dl class="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-[color-mix(in_oklab,var(--color-ink)_12%,transparent)] pt-8">
+          {start.facts.map((f) => (
+            <div>
+              <dd class="font-display text-4xl font-light md:text-5xl">{f.value}</dd>
+              <dt class={`mt-2 text-xs leading-snug ${muted}`}>{f.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="relative md:col-span-5 md:col-start-8">
+        <div class="aspect-[3/4] overflow-hidden rounded-sm">
+          <Foto name="atelier" alt={alt.atelier} sizes="(min-width: 768px) 40vw, 100vw" widths={[480, 800, 1200]} class="size-full" />
+        </div>
+        <div class="absolute -bottom-8 -left-8 hidden w-40 overflow-hidden rounded-sm border-8 border-[var(--color-paper)] md:block lg:w-48">
+          <div class="aspect-square"><Foto name="pfingstrosen-vase" alt={alt['pfingstrosen-vase']} sizes="200px" widths={[240, 400]} class="size-full" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie -->
+    <section class="bg-[var(--color-moss-deep)] py-24 text-[var(--color-cream)] md:py-32" aria-labelledby="galerie">
+      <div class="mx-auto max-w-7xl px-6 md:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 id="galerie" class="font-display text-4xl font-light md:text-6xl">{start.galleryTitle}</h2>
+          <p class="max-w-xs text-sm leading-relaxed opacity-70">Einzelstücke der letzten Wochen – jeder Strauss wird nur einmal so gebunden.</p>
+        </div>
+        <div class="mt-12 columns-2 gap-4 md:columns-3 md:gap-6">
+          {start.gallery.map((g) => (
+            <div class="mb-4 break-inside-avoid overflow-hidden rounded-sm md:mb-6">
+              <Foto name={g} alt={alt[g] ?? 'Blumen aus dem Atelier'} sizes="(min-width: 768px) 33vw, 50vw" widths={[360, 600, 900]} class="h-auto w-full" />
             </div>
           ))}
         </div>
-        <p class="mt-8 text-sm opacity-70">{start.planNote}</p>
       </div>
     </section>
 
     <!-- So geht's -->
-    <section class="mx-auto max-w-6xl px-6 py-24">
-      <h2 class="font-display text-4xl font-medium md:text-5xl">So einfach geht's.</h2>
-      <ol class="mt-12 grid gap-10 md:grid-cols-3">
+    <section class="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-28">
+      <ol class="grid gap-12 md:grid-cols-3">
         {steps.map(([t, d], i) => (
-          <li class="border-t-2 border-[var(--color-moss)] pt-6">
-            <span class="font-display text-5xl font-medium text-[var(--color-rose)]">0{i + 1}</span>
-            <h3 class="mt-4 text-xl font-semibold">{t}</h3>
-            <p class="mt-2 leading-relaxed text-[color-mix(in_oklab,var(--color-moss-deep)_70%,transparent)]">{d}</p>
+          <li>
+            <span class="font-display text-sm text-[var(--color-clay)] italic">0{i + 1}</span>
+            <h3 class="font-display mt-3 text-3xl font-light">{t}</h3>
+            <p class={`mt-3 leading-relaxed ${muted}`}>{d}</p>
           </li>
         ))}
       </ol>
     </section>
 
-    <!-- Atelier -->
-    <section id="atelier" class="scroll-mt-24 bg-[var(--color-sand)] py-24">
-      <div class="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-2">
-        <div class="relative order-2 aspect-square overflow-hidden rounded-[2.5rem] bg-[var(--color-saffron)] md:order-1">
-          <svg viewBox="0 0 400 400" class="absolute inset-0 size-full" role="img" aria-label="Illustration: Vase mit Zweigen">
-            <path d="M200 260 C 190 180, 120 130, 90 60" stroke="#1f3a2e" stroke-width="4" fill="none" />
-            <path d="M200 260 C 215 170, 270 120, 310 70" stroke="#1f3a2e" stroke-width="4" fill="none" />
-            <path d="M200 260 C 200 180, 196 120, 200 40" stroke="#1f3a2e" stroke-width="4" fill="none" />
-            {[[90, 60], [120, 110], [150, 160], [310, 70], [280, 105], [250, 150], [200, 40], [198, 95], [199, 150]].map(([x, y], k) => (
-              <Flower x={x} y={y} r={k % 3 === 0 ? 30 : 22} petals={5} color={k % 2 ? '#f7f1e6' : '#f2b8a8'} center="#d9604c" round rotate={k * 12} />
-            ))}
-            <path d="M150 250 h100 l-12 120 h-76 z" fill="#1f3a2e" />
-            <rect x="140" y="244" width="120" height="14" rx="7" fill="#142a20" />
-          </svg>
-        </div>
-        <div class="order-1 md:order-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-rose)]">Das Atelier</p>
-          <h2 class="font-display mt-4 text-4xl font-medium leading-tight md:text-5xl">{start.aboutTitle}</h2>
-          <p class="mt-6 text-lg leading-relaxed text-[color-mix(in_oklab,var(--color-moss-deep)_75%,transparent)]">{start.about}</p>
-          <dl class="mt-10 grid grid-cols-3 gap-6">
-            {start.facts.map((f) => (
-              <div>
-                <dt class="sr-only">{f.label}</dt>
-                <dd class="font-display text-4xl font-medium">{f.value}</dd>
-                <dd class="mt-1 text-sm text-[color-mix(in_oklab,var(--color-moss-deep)_65%,transparent)]">{f.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
-
     <!-- Kontakt -->
-    <section id="kontakt" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-      <div class="grid gap-12 rounded-[2.5rem] bg-[var(--color-moss)] p-10 text-[var(--color-cream)] md:grid-cols-2 md:p-16">
-        <div>
-          <h2 class="font-display text-4xl font-medium leading-tight md:text-6xl">Lust auf Blumen?</h2>
-          <p class="mt-5 max-w-sm opacity-80">Bestellungen und Anfragen per Telefon oder E-Mail. Wir melden uns am selben Tag.</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href={`tel:${tel}`} class="rounded-full bg-[var(--color-cream)] px-6 py-3 font-medium text-[var(--color-moss-deep)] transition hover:bg-[var(--color-saffron)]">{start.phone}</a>
-            <a href={`mailto:${start.email}`} class="rounded-full border border-[var(--color-cream)] px-6 py-3 font-medium transition hover:bg-[var(--color-cream)] hover:text-[var(--color-moss-deep)]">{start.email}</a>
+    <section id="kontakt" class="scroll-mt-10 bg-[var(--color-sand)]">
+      <div class="mx-auto grid max-w-7xl gap-14 px-6 py-24 md:grid-cols-12 md:px-10 md:py-28">
+        <div class="md:col-span-6">
+          <h2 class="font-display text-5xl leading-[1.02] font-light md:text-7xl">Lust auf Blumen?</h2>
+          <p class={`mt-6 max-w-sm ${muted}`}>Bestellungen und Anfragen per Telefon oder E-Mail. Wir melden uns am selben Tag.</p>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href={`tel:${tel}`} class="rounded-full bg-[var(--color-moss)] px-7 py-3.5 text-sm font-medium text-[var(--color-cream)] transition hover:bg-[var(--color-ink)]">{start.phone}</a>
+            <a href={`mailto:${start.email}`} class="rounded-full border border-[var(--color-ink)] px-7 py-3.5 text-sm font-medium transition hover:bg-[var(--color-ink)] hover:text-[var(--color-cream)]">{start.email}</a>
           </div>
         </div>
-        <div class="grid gap-8 sm:grid-cols-2">
+        <div class="grid gap-10 sm:grid-cols-2 md:col-span-5 md:col-start-8 md:self-end">
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--color-saffron)]">Atelier</h3>
-            <p class="mt-3 leading-relaxed">{start.address}</p>
+            <h3 class="eyebrow text-[var(--color-clay)]">Atelier</h3>
+            <p class="mt-4 leading-relaxed">{start.address}</p>
           </div>
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--color-saffron)]">Öffnungszeiten</h3>
-            <ul class="mt-3 space-y-1">{start.hours.map((h) => <li>{h}</li>)}</ul>
+            <h3 class="eyebrow text-[var(--color-clay)]">Öffnungszeiten</h3>
+            <ul class="mt-4 space-y-1">{start.hours.map((h) => <li>{h}</li>)}</ul>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-[color-mix(in_oklab,var(--color-moss)_12%,transparent)]">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-10 text-sm">
+  <footer class="bg-[var(--color-moss-deep)] text-[var(--color-cream)]">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-10 text-sm md:px-10">
       <Logo />
-      <p class="max-w-md text-[color-mix(in_oklab,var(--color-moss-deep)_60%,transparent)]">{start.demoNote}</p>
-      <span class="text-[color-mix(in_oklab,var(--color-moss-deep)_50%,transparent)]">© {new Date().getFullYear()} Blumio</span>
+      <p class="max-w-md opacity-60">{start.demoNote}</p>
+      <span class="opacity-50">© {new Date().getFullYear()} Blumio</span>
     </div>
   </footer>
 </Base>

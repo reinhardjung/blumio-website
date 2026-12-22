@@ -1,0 +1,14 @@
+---
+// Lokale Fotos (src/assets/fotos) als responsive AVIF/WebP – keine Bilder von fremden Servern
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
+const byName = Object.fromEntries(Object.entries(all).map(([p, m]) => [p.split('/').pop()!.replace('.jpg', ''), m.default]));
+
+interface Props { name: string; alt: string; class?: string; sizes?: string; widths?: number[]; eager?: boolean }
+const { name, alt, class: cls = '', sizes = '(min-width: 1024px) 33vw, 100vw', widths = [480, 800, 1200, 1600], eager = false } = Astro.props;
+const src = byName[name];
+if (!src) throw new Error(`Foto „${name}“ fehlt in src/assets/fotos`);
+---
+<Picture src={src} alt={alt} formats={['avif', 'webp']} widths={widths.filter((w) => w <= src.width)} sizes={sizes} class={cls} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} quality={72} />

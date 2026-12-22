@@ -1,13 +1,8 @@
 ---
-interface Props { class?: string; light?: boolean }
-const { class: cls = '', light = false } = Astro.props;
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
 ---
-<span class={`inline-flex items-center gap-2.5 ${cls}`}>
-  <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
-    <g transform="translate(16 16)" fill={light ? '#f7f1e6' : '#1f3a2e'}>
-      {[0, 72, 144, 216, 288].map((a) => <ellipse rx="4" ry="7.6" transform={`rotate(${a}) translate(0 -6)`} />)}
-    </g>
-    <circle cx="16" cy="16" r="3.6" fill="#f0b341" />
-  </svg>
-  <span class="font-display text-2xl font-semibold tracking-tight">blumio</span>
+<span class={`inline-flex items-baseline gap-1.5 ${cls}`}>
+  <span class="font-display text-[1.7rem] font-medium italic tracking-tight">blumio</span>
+  <span class="text-[0.6rem] font-semibold uppercase tracking-[0.3em] opacity-70">Zürich</span>
 </span>

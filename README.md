@@ -15,7 +15,8 @@ npm run build   # reines HTML in dist/
 
 - Texte, Preise, Öffnungszeiten: `src/content/start.json` (oder Keystatic)
 - Farben und Schriften: `src/styles/global.css` (`@theme`), Aufbau: `src/pages/index.astro`
-- Schriften (Fraunces, Inter Tight) liegen im Build, keine externen Anfragen
+- Schriften (Fraunces, Inter Tight) und Fotos liegen im Build, keine externen Anfragen
+- Fotos: `src/assets/fotos/` (Unsplash-Lizenz, Quelle je Bild in `src/assets/fotos/QUELLEN.md`); Astro erzeugt AVIF/WebP in mehreren Grössen. Welches Foto wo erscheint, ist in Keystatic wählbar.
 
 ## Wo die Website läuft
 

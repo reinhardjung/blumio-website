@@ -1,5 +1,9 @@
 import { config, fields, singleton } from '@keystatic/core';
 
+// Fotos liegen in src/assets/fotos/ (Quelle und Lizenz: src/assets/fotos/QUELLEN.md); hier nur die Auswahl
+const FOTOS = ['hero', 'saisonstrauss', 'abo', 'hochzeit', 'firmen', 'atelier', 'markt', 'pfingstrosen', 'tulpen', 'eustoma', 'trockenblumen', 'rosen', 'eimer', 'pfingstrosen-vase', 'arrangement'];
+const foto = (label: string) => fields.select({ label, options: FOTOS.map((f) => ({ label: f, value: f })), defaultValue: FOTOS[1]! });
+
 // Lokal: Keystatic schreibt in src/content/, danach committen und pushen → CI baut, CMX liefert aus.
 export default config({
   storage: { kind: 'local' },
@@ -17,9 +21,13 @@ export default config({
         ctaHref: fields.text({ label: 'Knopf-Ziel', defaultValue: '#sortiment' }),
         cta2: fields.text({ label: 'Zweiter Knopf' }),
         cta2Href: fields.text({ label: 'Zweiter Knopf – Ziel', defaultValue: '#abo' }),
+        intro: fields.text({ label: 'Leitsatz unter dem Kopfbild', multiline: true }),
+        moodTitle: fields.text({ label: 'Text im grossen Stimmungsbild' }),
+        galleryTitle: fields.text({ label: 'Galerie – Titel' }),
+        gallery: fields.array(foto('Foto'), { label: 'Galerie', itemLabel: (p) => p.value }),
         season: fields.array(fields.text({ label: 'Blume' }), { label: 'Gerade in Saison', itemLabel: (p) => p.value }),
         offers: fields.array(
-          fields.object({ title: fields.text({ label: 'Titel' }), text: fields.text({ label: 'Text', multiline: true }), price: fields.text({ label: 'Preis' }) }),
+          fields.object({ title: fields.text({ label: 'Titel' }), text: fields.text({ label: 'Text', multiline: true }), price: fields.text({ label: 'Preis' }), image: foto('Foto') }),
           { label: 'Sortiment', itemLabel: (p) => p.fields.title.value },
         ),
         plans: fields.array(
